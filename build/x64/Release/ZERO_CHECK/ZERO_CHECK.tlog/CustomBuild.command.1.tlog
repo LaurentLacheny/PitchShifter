@@ -1,0 +1,10 @@
+^D:\L.LACHENY\DOCUMENTS\PERSO\PITCH SHIFTER\BUILD\CMAKEFILES\6BF5D9873CEE940BC19600D289DD3C89\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SD:/l.lacheny/Documents/Perso/Pitch Shifter" "-BD:/l.lacheny/Documents/Perso/Pitch Shifter/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "D:/l.lacheny/Documents/Perso/Pitch Shifter/build/PitchShifter.sln"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

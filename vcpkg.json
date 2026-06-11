@@ -1,0 +1,8 @@
+{
+  "name": "pitch-shifter",
+  "version": "0.1.0",
+  "dependencies": [
+    "portaudio",
+    "fftw3"
+  ]
+}

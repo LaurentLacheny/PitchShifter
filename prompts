@@ -1,0 +1,38 @@
+Je souhaite développer un effet audio du type Octaver Polyphonique, comme le POG3 d'Electro Harmonix.
+Le système doit comporter les fonctions suivantes:
+ - Suivi rapide et polyphonie optimale sur 4 octaves
+ - 6 voix (DRY, -2, -1, +5th, +1 et +2) peuvent être mixées individuellement 
+ - Filtre multimode avec balayage Q et d'enveloppe
+ - L'attaque doit pouvoir être réglée, pour un effet de type Swell
+ - Un effet detune doit pouvoir être appliqué pour créer des textures plus riches
+ - Les contrôles sont les suivants:
+   - Mix contrôle du niveau de chaque voix
+     - +2 Level , 
+     - +1 Level , 
+     - +5th Level , 
+     - -1 Level , 
+     - -2 Level , 
+     - Dry Level ,
+     - Master Vol 
+   - Attack: réglage de l'attaque pour l'effet Swell
+   - Detune: contrôle du niveau de detune appliqué, controle du SPREAD
+   - Filtre: control de ENV, Q, 
+
+Le traitement doit être optimisé pour une faible latence afin de garantir une expérience de jeu fluide, même lors de l'utilisation de 
+plusieurs voix simultanément :
+  - vocoder custom + FFTW3
+  - d'autres algorithmes pourront être testé plus tard.
+
+Dans un premier temps, le système doit pouvoir être testé sur un PC Windows
+  - les paramètres pourront être ajustés sur la ligne de commande,
+  - L'audio provient d'un fichier wav et il est lu comme une source d'entrée pour le traitement en temps réel,
+  - Le résultat est envoyé sur une sortie audio, permettant aux utilisateurs d'entendre les effets appliqués en temps réel.
+
+Le système sera développé en C++ en utilisant des bibliothèques audio telles PortAudio pour la gestion de l'audio en temps réel, 
+et FFTW3 pour les transformations de Fourier nécessaires au vocoder.
+
+Dans un deuxième temps, une autre cible sur raspberry pi 5 sera développée.
+
+Une option debug permettra d'afficher les paramètres en temps réel (latence et charge CPU par exmple) pour faciliter le développement
+ et les ajustements.
+
